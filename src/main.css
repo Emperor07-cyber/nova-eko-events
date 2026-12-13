@@ -23,6 +23,7 @@
 
 /* Body */
 body {
+  display: none;
   font-family: 'Segoe UI', sans-serif;
   background:
     radial-gradient(circle at top left, rgba(46, 224, 111, 0.06), transparent 24%),
