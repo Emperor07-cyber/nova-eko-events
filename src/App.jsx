@@ -294,13 +294,13 @@ function App() {
     <main className="maintenance-page">
       <section className="maintenance-card" aria-labelledby="maintenance-title">
         <div className="maintenance-brand">EKOTIX</div>
-        <div className="maintenance-icon" aria-hidden="true">⚙</div>
+        <div className="maintenance-spinner" aria-hidden="true" />
         <h1 id="maintenance-title">Maintenance in progress</h1>
         <p>
-          We’re making a few updates to improve your experience. Please check
-          back soon.
+          We’re updating Ekotix right now. Event browsing and ticket services
+          will be available again once the work is complete.
         </p>
-        <div className="maintenance-status">We’ll be back shortly</div>
+        <div className="maintenance-status">Site temporarily unavailable</div>
       </section>
     </main>
   );
