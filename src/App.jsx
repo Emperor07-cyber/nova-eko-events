@@ -49,6 +49,8 @@ import RequireAuth from "./components/Auth/RequireAuth";
 import RequireHost from "./components/Auth/RequireHost";
 import RequireHostOrAdmin from "./components/Auth/RequireHostOrAdmin";
 
+const MAINTENANCE_MODE = true;
+
 function SiteHeader({ links, navId }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
@@ -140,7 +142,7 @@ function AdminShellLayout() {
   );
 }
 
-function App() {
+function RoutedApp() {
   return (
     <>
       <Routes>
@@ -282,6 +284,25 @@ function App() {
         theme="dark"
       />
     </>
+  );
+}
+
+function App() {
+  if (!MAINTENANCE_MODE) return <RoutedApp />;
+
+  return (
+    <main className="maintenance-page">
+      <section className="maintenance-card" aria-labelledby="maintenance-title">
+        <div className="maintenance-brand">EKOTIX</div>
+        <div className="maintenance-icon" aria-hidden="true">⚙</div>
+        <h1 id="maintenance-title">Maintenance in progress</h1>
+        <p>
+          We’re making a few updates to improve your experience. Please check
+          back soon.
+        </p>
+        <div className="maintenance-status">We’ll be back shortly</div>
+      </section>
+    </main>
   );
 }
 
